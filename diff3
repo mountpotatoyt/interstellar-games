@@ -1,0 +1,39 @@
+script.js
+const list = document.getElementById("game-list");
+const frame = document.getElementById("game-frame");
+const search = document.getElementById("search");
+
+let games = [];
+
+fetch("games.json")
+  .then(r => r.json())
+  .then(data => {
+    games = data;
+    renderGames(data);
+  });
+
+function renderGames(arr) {
+  list.innerHTML = "";
+  arr.forEach(game => {
+    const btn = document.createElement("div");
+    btn.className = "game-btn";
+    btn.textContent = game.name;
+    btn.onclick = () => frame.src = game.url;
+    list.appendChild(btn);
+  });
+}
+
+search.oninput = () => {
+  const q = search.value.toLowerCase();
+  renderGames(games.filter(g => g.name.toLowerCase().includes(q)));
+};
+
+document.getElementById("fullscreen").onclick = () => {
+  frame.requestFullscreen();
+};
+
+document.addEventListener("keydown", e => {
+  if (e.key === "`") {
+    window.location.href = "https://classroom.google.com";
+  }
+});
